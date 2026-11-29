@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ستيكرز مصرية للضحك</title>
+<meta name="description" content="30 ستيكر مصري مضحك: دوس يكبر، اسمعه بصوت، حمّله وابعته على واتساب.">
+<meta name="theme-color" content="#ffd93d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root { --ink:#2b2226; --ink2:#585254; --line:#eae9ea; --accent:#ffd93d; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background:#fff; color:var(--ink); }
+header { background:var(--accent); padding:28px 20px 22px; text-align:center; border-bottom:3px solid var(--ink); }
+header h1 { font-size:26px; font-weight:900; }
+header p { color:var(--ink); opacity:.75; margin-top:6px; font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:16px; max-width:900px; margin:0 auto; }
+@media (min-width:700px){ .grid { grid-template-columns:repeat(5,1fr); } }
+.cell { background:#fff; border:1px solid var(--line); border-radius:16px; padding:6px; cursor:pointer; transition:transform .12s, box-shadow .12s; }
+.cell:active { transform:scale(.96); }
+.cell:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(37,31,33,.12); }
+.cell img { width:100%; display:block; }
+.howto { max-width:900px; margin:0 auto; padding:8px 20px 20px; }
+.howto h2 { font-size:18px; margin:14px 0 8px; }
+.howto li { margin:6px 0; color:var(--ink2); font-size:14px; line-height:1.7; }
+.share { display:block; max-width:900px; margin:0 auto 30px; padding:0 20px; }
+.share a { display:block; text-align:center; background:#25d366; color:#fff; font-weight:700; padding:14px; border-radius:12px; text-decoration:none; font-size:16px; }
+footer { text-align:center; color:var(--ink2); font-size:12px; padding:0 20px 40px; }
+dialog { border:none; border-radius:24px; padding:24px; max-width:min(420px,92vw); }
+dialog::backdrop { background:rgba(37,31,33,.45); }
+.dlg { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.dlg img { width:240px; height:240px; object-fit:contain; }
+.dlg .phrase { font-size:20px; font-weight:700; }
+.dlg .actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:10px 14px; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; font-family:inherit; }
+.btn.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ستيكرز مصرية للضحك 😂</h1>
+  <p>30 ستيكر - الدفعة الأولى. دوس على أي ستيكر يكبر، اسمعه بصوت، حمّله وابعته على واتساب.</p>
+</header>
+<main class="grid" id="grid"></main>
+<section class="howto">
+  <h2>إزاي تستخدمها</h2>
+  <ol>
+    <li>دوس على الستيكر اللي عجبك.</li>
+    <li>دوس "حمّلها" عشان تنزّل الصورة على موبايلك.</li>
+    <li>ابعتها في أي شات على واتساب. ولو عايزها في لوحة الستيكرز الثابتة، افتحها في تطبيق زي Sticker Maker.</li>
+  </ol>
+</section>
+<div class="share"><a id="sharewa" href="#" target="_blank" rel="noreferrer">ابعت التطبيق لصحابك على واتساب 💬</a></div>
+<footer>الدفعة الأولى 30 ستيكر، ودفعات جديدة قريب. زرار الصوت بيقرأ الكلمة بصوت الموبايل العربي لو موجود.</footer>
+<dialog id="dlg">
+  <div class="dlg">
+    <img id="dimg" alt="">
+    <p class="phrase" id="dphrase"></p>
+    <div class="actions">
+      <button class="btn primary" id="bsound" type="button">اسمعها بصوت 🔊</button>
+      <a class="btn" id="bdl" href="#" download>حمّلها ⬇️</a>
+      <button class="btn" id="bcopy" type="button">انسخ الكلمة</button>
+    </div>
+    <button class="btn" id="bclose" type="button">قفل</button>
+  </div>
+</dialog>
+<script>
+const STICKERS = [{"png": "stickers/sticker-01.png", "webp": "stickers/sticker-01.webp", "phrase": "يا عم الحج"}, {"png": "stickers/sticker-02.png", "webp": "stickers/sticker-02.webp", "phrase": "ماشي يا ريس"}, {"png": "stickers/sticker-03.png", "webp": "stickers/sticker-03.webp", "phrase": "حاضر من عينيا"}, {"png": "stickers/sticker-04.png", "webp": "stickers/sticker-04.webp", "phrase": "ولا يهمك"}, {"png": "stickers/sticker-05.png", "webp": "stickers/sticker-05.webp", "phrase": "يا ساتر"}, {"png": "stickers/sticker-06.png", "webp": "stickers/sticker-06.webp", "phrase": "هههههه"}, {"png": "stickers/sticker-07.png", "webp": "stickers/sticker-07.webp", "phrase": "عاش يا وحش"}, {"png": "stickers/sticker-08.png", "webp": "stickers/sticker-08.webp", "phrase": "تمام التمام"}, {"png": "stickers/sticker-09.png", "webp": "stickers/sticker-09.webp", "phrase": "يا نهار أبيض"}, {"png": "stickers/sticker-10.png", "webp": "stickers/sticker-10.webp", "phrase": "كفاية بقى"}, {"png": "stickers/sticker-11.png", "webp": "stickers/sticker-11.webp", "phrase": "مفيش فايدة"}, {"png": "stickers/sticker-12.png", "webp": "stickers/sticker-12.webp", "phrase": "حبيبي والله"}, {"png": "stickers/sticker-13.png", "webp": "stickers/sticker-13.webp", "phrase": "الله ينور"}, {"png": "stickers/sticker-14.png", "webp": "stickers/sticker-14.webp", "phrase": "وحشتني"}, {"png": "stickers/sticker-15.png", "webp": "stickers/sticker-15.webp", "phrase": "مبروك يا بطل"}, {"png": "stickers/sticker-16.png", "webp": "stickers/sticker-16.webp", "phrase": "صباح الفل"}, {"png": "stickers/sticker-17.png", "webp": "stickers/sticker-17.webp", "phrase": "تصبح على خير"}, {"png": "stickers/sticker-18.png", "webp": "stickers/sticker-18.webp", "phrase": "فينك من زمان"}, {"png": "stickers/sticker-19.png", "webp": "stickers/sticker-19.webp", "phrase": "اهدى بس"}, {"png": "stickers/sticker-20.png", "webp": "stickers/sticker-20.webp", "phrase": "خد راحتك"}, {"png": "stickers/sticker-21.png", "webp": "stickers/sticker-21.webp", "phrase": "معلش يا صاحبي"}, {"png": "stickers/sticker-22.png", "webp": "stickers/sticker-22.webp", "phrase": "بص بص"}, {"png": "stickers/sticker-23.png", "webp": "stickers/sticker-23.webp", "phrase": "أنا جاي حالًا"}, {"png": "stickers/sticker-24.png", "webp": "stickers/sticker-24.webp", "phrase": "جعان"}, {"png": "stickers/sticker-25.png", "webp": "stickers/sticker-25.webp", "phrase": "نفسي أنام"}, {"png": "stickers/sticker-26.png", "webp": "stickers/sticker-26.webp", "phrase": "إيه الجمال ده"}, {"png": "stickers/sticker-27.png", "webp": "stickers/sticker-27.webp", "phrase": "لا لا لا"}, {"png": "stickers/sticker-28.png", "webp": "stickers/sticker-28.webp", "phrase": "يارب"}, {"png": "stickers/sticker-29.png", "webp": "stickers/sticker-29.webp", "phrase": "موفق إن شاء الله"}, {"png": "stickers/sticker-30.png", "webp": "stickers/sticker-30.webp", "phrase": "سلامتك"}];
+const grid = document.getElementById('grid');
+const dlg = document.getElementById('dlg');
+const dimg = document.getElementById('dimg');
+const dphrase = document.getElementById('dphrase');
+const bdl = document.getElementById('bdl');
+let cur = null;
+STICKERS.forEach((st, i) => {
+  const b = document.createElement('button');
+  b.className = 'cell'; b.type = 'button'; b.setAttribute('aria-label', st.phrase);
+  const img = document.createElement('img');
+  img.src = st.png; img.alt = st.phrase; img.loading = 'lazy'; img.width = 512; img.height = 512;
+  b.appendChild(img);
+  b.onclick = () => { cur = st; dimg.src = st.png; dimg.alt = st.phrase; dphrase.textContent = st.phrase;
+    bdl.href = st.png; bdl.setAttribute('download', 'stickers-masry-' + String(i+1).padStart(2,'0') + '.png');
+    dlg.showModal(); };
+  grid.appendChild(b);
+});
+document.getElementById('bsound').onclick = () => {
+  if (!cur || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(cur.phrase); u.lang = 'ar-EG'; u.rate = 0.95;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+};
+document.getElementById('bcopy').onclick = async (e) => {
+  if (!cur) return;
+  try { await navigator.clipboard.writeText(cur.phrase); e.target.textContent = 'اتنسخت ✔'; }
+  catch { e.target.textContent = 'النسخ مش متاح'; }
+  setTimeout(() => e.target.textContent = 'انسخ الكلمة', 1500);
+};
+document.getElementById('bclose').onclick = () => dlg.close();
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+document.getElementById('sharewa').href = 'https://wa.me/?text=' + encodeURIComponent('ستيكرز مصرية للضحك 😂 جربها من هنا: ' + location.href);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
