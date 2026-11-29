@@ -1,0 +1,26 @@
+{
+ "name": "ستيكرز مصرية للضحك",
+ "short_name": "ستيكرز مصرية",
+ "description": "ستيكرز مصرية مضحكة تسمعها وتحمّلها وتبعتها على واتساب",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#ffd93d",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
